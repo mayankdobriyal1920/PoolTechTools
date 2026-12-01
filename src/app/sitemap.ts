@@ -6,6 +6,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const normalizedBase = base.replace(/\/$/, "");
   const routes: MetadataRoute.Sitemap = [
     { url: normalizedBase, lastModified: new Date(), changeFrequency: "weekly", priority: 1 },
+    { url: `${normalizedBase}/about`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.5 },
+    { url: `${normalizedBase}/contact`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.5 },
     { url: `${normalizedBase}/privacy`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.5 },
     { url: `${normalizedBase}/terms`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.5 },
     { url: `${normalizedBase}/settings`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.6 },
