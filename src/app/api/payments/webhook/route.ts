@@ -119,6 +119,17 @@ export async function POST(req: NextRequest) {
       const priceId = items?.[0]?.price?.id || items?.[0]?.price_id;
       const productId = items?.[0]?.price?.product_id || items?.[0]?.product_id;
 
+      // Only process transactions for THIS product. The Paddle account hosts
+      // multiple products (EasyBillKit, LegalLetterHub, ...) — without this
+      // filter, purchases of other products would create PoolTech licenses
+      // and send emails from hello@pooltechkit.online.
+      const ownPriceId = process.env.PADDLE_PRICE_ID;
+      if (ownPriceId && priceId !== ownPriceId) {
+        console.log("[WEBHOOK] Ignoring transaction for foreign price:", priceId);
+        await client.query("COMMIT");
+        return NextResponse.json({ received: true, ignored: true });
+      }
+
       if (status !== "completed") throw new Error("Transaction not completed");
       if (currency && currency !== "USD") throw new Error("Invalid currency");
 
