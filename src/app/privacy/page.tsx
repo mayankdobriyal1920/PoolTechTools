@@ -28,7 +28,7 @@ export default function PrivacyPage() {
       <h2 className="mt-6 text-xl font-bold text-brand-800">Analytics &amp; Ads</h2>
       <p className="mt-2 text-brand-800">
         We use Google Analytics and Google AdSense (free tier only). Analytics events never contain customer data, pool addresses, report content, license keys, or private notes.
-        AdSense is not loaded for Pro users.
+        AdSense ad units are not shown to Pro users.
       </p>
 
       <h2 className="mt-6 text-xl font-bold text-brand-800">Browser storage limitations</h2>

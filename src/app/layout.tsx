@@ -10,7 +10,6 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import { OfflineStatusProvider } from "@/components/OfflineStatusProvider";
 import { UpdateBanner } from "@/components/UpdateBanner";
 import { NetworkStatus } from "@/components/NetworkStatus";
-import { AdSenseScript } from "@/components/AdSenseScript";
 import { ToastProvider } from "@/components/ui/Toast";
 import { CanonicalUrl } from "@/components/layout/CanonicalUrl";
 import Script from "next/script";
@@ -58,10 +57,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <head />
+      <head>
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3366036914417048"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body className="min-h-full flex flex-col">
       <CanonicalUrl />
-      <AdSenseScript />
       <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MM7V7ZLP" height="0" width="0" style={{display:"none",visibility:"hidden"}} /></noscript>
       <ThemeProvider>
       <OfflineStatusProvider>

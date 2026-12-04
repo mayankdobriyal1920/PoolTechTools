@@ -9,8 +9,8 @@ export function AdSenseScript() {
 
   if (loading || isPro) return null;
 
-  const clientId = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID;
-  if (!clientId) return null;
+  const clientId =
+    process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID ?? "ca-pub-3366036914417048";
 
   return (
     <Script
