@@ -12,6 +12,7 @@ import { UpdateBanner } from "@/components/UpdateBanner";
 import { NetworkStatus } from "@/components/NetworkStatus";
 import { AdSenseScript } from "@/components/AdSenseScript";
 import { ToastProvider } from "@/components/ui/Toast";
+import { CanonicalUrl } from "@/components/layout/CanonicalUrl";
 import Script from "next/script";
 
 const geistSans = Geist({
@@ -57,10 +58,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <head>
-        <link rel="canonical" href={process.env.NEXT_PUBLIC_APP_URL} />
-      </head>
+      <head />
       <body className="min-h-full flex flex-col">
+      <CanonicalUrl />
       <AdSenseScript />
       <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MM7V7ZLP" height="0" width="0" style={{display:"none",visibility:"hidden"}} /></noscript>
       <ThemeProvider>
